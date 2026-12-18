@@ -2,27 +2,27 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleIdentifier</key>
-	<string>io.github.gekich.Recorder</string>
-	<key>CFBundleName</key>
-	<string>Recorder</string>
 	<key>CFBundleExecutable</key>
 	<string>Recorder</string>
 	<key>CFBundleIconFile</key>
 	<string>Recorder</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.gekich.Recorder</string>
+	<key>CFBundleName</key>
+	<string>Recorder</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>0.1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>15.0</string>
 	<key>LSUIElement</key>
 	<true/>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Recorder captures your microphone so your voice is included in recordings (right channel).</string>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Recorder captures system audio so what you hear through your speakers or headphones is recorded (left channel).</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Recorder captures your microphone so your voice is included in recordings (right channel).</string>
 </dict>
 </plist>
