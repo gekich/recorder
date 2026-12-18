@@ -8,12 +8,23 @@
 # explains how to open it anyway.
 name: Build
 
+# Changes that only touch documentation don't build: macOS runners are scarce and
+# queue for a long time. GitHub does not apply paths-ignore to tag pushes, so a release
+# tag always builds.
 on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
+    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
+
+# A newer push to the same branch or pull request cancels its older, still queued or
+# running build. Release tags are never cancelled.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   build:
