@@ -1,6 +1,18 @@
-# Recorder
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Recorder icon">
+</p>
 
-Based on [tobi/recorder](https://github.com/tobi/recorder).
+<h1 align="center">Recorder</h1>
+
+<p align="center">
+  <a href="https://github.com/gekich/recorder/actions/workflows/build.yml"><img src="https://github.com/gekich/recorder/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/gekich/recorder/releases/latest"><img src="https://img.shields.io/github/v/release/gekich/recorder?display_name=tag&sort=semver" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-15%2B-000?logo=apple" alt="macOS 15+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/gekich/recorder" alt="MIT License"></a>
+</p>
+
+<p align="center">Based on <a href="https://github.com/tobi/recorder">tobi/recorder</a>.</p>
 
 A lightweight, simple, native macOS **menu-bar app** that records what you hear and what you
 say with one click. It captures **two audio sources at once** and mixes them into a single
@@ -68,7 +80,25 @@ right**, the sources stay cleanly separated:
 ## Requirements
 
 - **macOS 15+** (the realtime ring buffer uses the `Synchronization` module's `Atomic`).
-- **Xcode 26 / Swift 6.x** to build. Developed and tested on macOS 26, Apple Silicon.
+- **Xcode 26 / Swift 6.x** to build. Developed and tested on macOS 26 and 27, Apple Silicon.
+
+---
+
+## Install
+
+Download `Recorder-<version>.zip` from the [latest release](https://github.com/gekich/recorder/releases/latest),
+unzip it and move `Recorder.app` to `/Applications`. Release builds are Apple Silicon only.
+
+Release builds are signed ad-hoc and not notarized, so macOS blocks the first launch
+("Apple could not verify…"). Either open **System Settings → Privacy & Security** and click
+**Open Anyway** next to the Recorder message, or clear the download quarantine flag:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Recorder.app
+```
+
+Because the signature is ad-hoc, macOS asks for the Microphone and System Audio Recording
+permissions again after every update.
 
 ---
 
@@ -150,6 +180,8 @@ Sources/Recorder/
 build.sh                             build, assemble and sign Recorder.app
 install.sh                           build and install to /Applications (not while recording)
 make-icon.sh, icon.swift             regenerate Recorder.icns
+docs/icon.png                        256 px copy of the icon for this README
+.github/workflows/build.yml          CI build; a pushed v* tag publishes a release with the zipped app
 ```
 
 ---
