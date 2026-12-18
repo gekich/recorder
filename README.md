@@ -186,6 +186,7 @@ install.sh                           build and install to /Applications (not whi
 make-icon.sh, icon.swift             regenerate Recorder.icns
 docs/icon.png, docs/screenshot.png  icon and panel screenshot shown in this README
 .github/workflows/build.yml          CI build; a pushed v* tag publishes a release with the zipped app
+AGENTS.md                            rules the code depends on, for coding agents and contributors
 ```
 
 ---
