@@ -118,6 +118,8 @@ open ./Recorder.app  # launches as a menu-bar item (no Dock icon)
 before replacing the bundle and launches the new one from there, which is the copy the
 permissions were granted to. It refuses to run while a recording is in progress (the app has
 a file open for writing under `~/Documents/Recordings`), since quitting would cut it short.
+It removes the built `Recorder.app` from the repo afterwards, so Spotlight and macOS see only
+the installed copy.
 
 You can also open `Package.swift` in Xcode and run from there.
 

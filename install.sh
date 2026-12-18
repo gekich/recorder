@@ -6,6 +6,10 @@
 # from a deleted file), and the new copy is launched from /Applications, which is the
 # copy the Microphone and System Audio Recording permissions were granted to.
 #
+# The built Recorder.app is removed from the repo after it is copied: a second bundle
+# with the same identifier shows up in Spotlight and Launchpad, and macOS may launch
+# that copy instead of the installed one.
+#
 # Refuses to run while a recording is in progress: quitting would cut it short. A
 # recording is detected by the app holding a file open for writing under
 # ~/Documents/Recordings, where it streams the raw desktop and mic audio.
@@ -52,6 +56,7 @@ fi
 echo "==> installing to $DEST"
 rm -rf "$DEST"
 ditto Recorder.app "$DEST"
+rm -rf Recorder.app
 
 open "$DEST"
 echo "done: installed and launched $DEST"
