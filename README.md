@@ -14,6 +14,10 @@
 
 <p align="center">Based on <a href="https://github.com/tobi/recorder">tobi/recorder</a>.</p>
 
+<p align="center">
+  <img src="docs/screenshot.png" width="346" alt="Recorder menu-bar panel: Record button, microphone choice, desktop and mic level meters">
+</p>
+
 A lightweight, simple, native macOS **menu-bar app** that records what you hear and what you
 say with one click. It captures **two audio sources at once** and mixes them into a single
 stereo file:
@@ -180,7 +184,7 @@ Sources/Recorder/
 build.sh                             build, assemble and sign Recorder.app
 install.sh                           build and install to /Applications (not while recording)
 make-icon.sh, icon.swift             regenerate Recorder.icns
-docs/icon.png                        256 px copy of the icon for this README
+docs/icon.png, docs/screenshot.png  icon and panel screenshot shown in this README
 .github/workflows/build.yml          CI build; a pushed v* tag publishes a release with the zipped app
 ```
 
